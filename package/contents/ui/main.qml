@@ -39,41 +39,9 @@ PlasmoidItem {
         onClicked: triggerAction()
     }
 
-    /***********************
-     * Delay timer (single-shot)
-     *
-     * Delay the trigger command execution
-     * and give the user time to focus again the window.
-     *
-     * Adjust the interval (ms) as needed.
-     ***********************/
-    Timer {
-        id: delayTimer
-        interval: 0        // in milliseconds
-        repeat: false         // single-shot
-        running: false
-
-        onTriggered: {
-            console.log("[Karousel] delayTimer triggered — executing handler now");
-            // launch the dummy karousel:// protocol to launch the .desktop file:
-            Qt.openUrlExternally("karousel://toggle");
-        }
-    }
-
     function triggerAction()
     {
-        // Called right after pushing the button.
-        // Only if the timer was already running, we reset it to give the user more time.
-        console.log("[Karousel] toggle clicked — scheduling delayed toggle");
-
-        if (delayTimer.running) {
-            // reeset the timer (avoid multiple executions)
-            delayTimer.restart();
-            console.log("[Karousel] delayTimer was running — restarted");
-        } else {
-            delayTimer.start();
-            console.log("[Karousel] delayTimer started (interval ms): " + delayTimer.interval);
-        }
+        Qt.openUrlExternally("karousel://toggle");
     }
 }
 
