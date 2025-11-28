@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Karousel Toggle
+Exec=/home/lito/.local/share/plasma/plasmoids/karousel-derail/contents/code/togglefloat.sh %U
+MimeType=x-scheme-handler/karousel;
+NoDisplay=true

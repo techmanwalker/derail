@@ -1,0 +1,27 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "karousel-derail",
+        "Name": "Derail - Karousel Floating Toggle",
+        "Description": "A panel widget that toggles the Karousel floating window mode without forcefully depending on the keyboard.",
+        "Version": "0.1",
+        "License": "GPL-3.0-or-later",
+        "Authors": [
+            {
+                "Name": "Lito Parra",
+                "Email": "lito.15@proton.me"
+            }
+        ],
+        "Website": "",
+        "Category": "Utilities",
+        "Icon": "window-unshade"
+    },
+
+    "X-Plasma-API-Minimum-Version": "6.0",
+
+    "X-Plasma-MainScript": "ui/main.qml",
+
+    "X-Plasma-DBusActivationScripts": [
+        "scripts/togglefloat.sh"
+    ]
+}
