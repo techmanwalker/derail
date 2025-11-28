@@ -49,7 +49,7 @@ PlasmoidItem {
      ***********************/
     Timer {
         id: delayTimer
-        interval: 3000        // in milliseconds
+        interval: 0        // in milliseconds
         repeat: false         // single-shot
         running: false
 
