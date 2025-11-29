@@ -1,7 +1,7 @@
 VERSION = $(shell grep '"Version":' ./package/metadata.json | grep -o '[0-9\.]*')
-PLUGIN_ID = org.kde.karousel-toggle
+PLUGIN_ID = org.kde.karousel-derail
 PLUGIN_TYPE = Plasma/Applet
-DESKTOPENTRYLOCATION := "$(HOME)/.local/share/applications"
+DESKTOP_ENTRY_LOCATION := "$(HOME)/.local/share/applications"
 
 .PHONY: install uninstall reinstall package info
 
@@ -17,13 +17,13 @@ uninstall: removedesktopentry
 reinstall: uninstall install
 
 createdesktopentry:
-	mkdir -p "$(DESKTOPENTRYLOCATION)"
-	cp src/karousel-derail.desktop "$(DESKTOPENTRYLOCATION)"
-	update-desktop-database "$(DESKTOPENTRYLOCATION)"
+	mkdir -p "$(DESKTOP_ENTRY_LOCATION)"
+	ln -sf "$(HOME)/.local/share/plasma/plasmoids/karousel-derail/contents/code/karousel-derail.desktop" "$(DESKTOP_ENTRY_LOCATION)"; \
+	update-desktop-database "$(DESKTOP_ENTRY_LOCATION)"; \
 
 removedesktopentry:
-	rm "$(DESKTOPENTRYLOCATION)/karousel-derail.desktop"
-	update-desktop-database "$(DESKTOPENTRYLOCATION)"
+	rm "$(DESKTOP_ENTRY_LOCATION)/karousel-derail.desktop"
+	update-desktop-database "$(DESKTOP_ENTRY_LOCATION)"
 
 package:
 	tar -czf ./karousel-toggle_$(subst .,_,$(VERSION)).tar.gz ./package --transform s/package/karousel-toggle/
