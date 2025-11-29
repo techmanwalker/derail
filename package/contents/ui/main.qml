@@ -1,22 +1,36 @@
-import QtQuick 2.2
-import QtQuick.Layouts 1.1
+import QtQuick
+import QtQuick.Layouts
 import org.kde.plasma.plasmoid
-import org.kde.plasma.components as PlasmaComponents3
 import org.kde.plasma.core as PlasmaCore
+import org.kde.kirigami as Kirigami
 
 PlasmoidItem {
     id: main
+    
+    Plasmoid.icon: "window-unshade"
+    
     preferredRepresentation: compactRepresentation
     Plasmoid.status: PlasmaCore.Types.PassiveStatus
 
-    MouseArea {
+    Kirigami.Icon {
+        // Fill the entire plasmoid
         anchors.fill: parent
-        hoverEnabled: false
-        focus: false
-        acceptedButtons: Qt.LeftButton
-        onClicked: {
-            onClicked: Qt.openUrlExternally("karousel://toggle")
+        anchors.centerIn: parent
+
+        Layout.fillWidth: true
+        Layout.fillHeight: true
+        
+        source: "window-unshade"
+        active: mouseArea.containsMouse
+
+        MouseArea {
+            id: mouseArea
+            anchors.fill: parent
+            hoverEnabled: true
+            acceptedButtons: Qt.LeftButton
+            onClicked: {
+                Qt.openUrlExternally("karousel://toggle")
         }
     }
+    }
 }
-
