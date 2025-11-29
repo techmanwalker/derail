@@ -19,7 +19,7 @@
 
     "X-Plasma-API-Minimum-Version": "6.0",
 
-    "X-Plasma-MainScript": "ui/main.qml",
+    "X-Plasma-MainScript": "contents/ui/main.qml",
 
     "X-Plasma-DBusActivationScripts": [
         "scripts/togglefloat.sh"
